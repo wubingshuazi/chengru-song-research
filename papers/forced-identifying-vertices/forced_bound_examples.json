@@ -1,0 +1,106 @@
+{
+  "seven_vertex_rounding_example": {
+    "n": 7,
+    "gamma_ID": 4,
+    "minimum_code_count": 1,
+    "minimum_codes": [
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "always_forced": [],
+    "proper_minimum_forced": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "pf": 4
+  },
+  "published_sharpness_examples": [
+    {
+      "n": 9,
+      "gamma_ID": 5,
+      "minimum_code_count": 1,
+      "minimum_codes": [
+        [
+          1,
+          2,
+          5,
+          6,
+          7
+        ]
+      ],
+      "always_forced": [],
+      "proper_minimum_forced": [
+        1,
+        2,
+        5,
+        6,
+        7
+      ],
+      "pf": 5
+    },
+    {
+      "n": 12,
+      "gamma_ID": 7,
+      "minimum_code_count": 1,
+      "minimum_codes": [
+        [
+          1,
+          2,
+          5,
+          6,
+          7,
+          9,
+          10
+        ]
+      ],
+      "always_forced": [],
+      "proper_minimum_forced": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        9,
+        10
+      ],
+      "pf": 7
+    },
+    {
+      "n": 15,
+      "gamma_ID": 9,
+      "minimum_code_count": 1,
+      "minimum_codes": [
+        [
+          1,
+          2,
+          5,
+          6,
+          7,
+          9,
+          10,
+          12,
+          13
+        ]
+      ],
+      "always_forced": [],
+      "proper_minimum_forced": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13
+      ],
+      "pf": 9
+    }
+  ]
+}

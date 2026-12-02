@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\pf}{\operatorname{pf}}
+\newcommand{\gid}{\gamma_{\mathrm{ID}}}
+\title{A strict upper bound for proper-minimum-forced vertices in identifying codes}
+\author{Chengru Song\\[3pt]
+\small University of Emergency Management\\
+\small Sanhe, Hebei, China\\
+\small\texttt{songchengru107@gmail.com}}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Junnila, Laihonen and Miikonen proved that a connected closed-twin-free
+graph of order \(n\) has at most \(2n/3\) proper-minimum-forced vertices:
+vertices that belong to every minimum identifying code but not to every
+identifying code. We show that equality is impossible. Consequently,
+every nonempty closed-twin-free graph satisfies
+\(\pf(G)\leq\lceil2n/3\rceil-1\). Their existing construction attains
+this bound whenever \(n\geq9\) is divisible by three. The proof analyzes
+equality in their colour-graph framework and uses closed-neighborhood
+symmetry to construct alternative minimum identifying codes. We also construct connected bipartite unicyclic families within one vertex of the upper bound in both remaining congruence classes and obtain the complete size enumerator for a rooted branch attachment.
+\end{abstract}
+
+\section{Definitions and result}
+
+All graphs are finite, simple and undirected. For \(S\subseteq V(G)\),
+put \(I_S(v)=N_G[v]\cap S\), where \(N_G[v]\) is the closed neighborhood
+of \(v\). The set \(S\) is an \emph{identifying code} if these signatures
+are nonempty and pairwise distinct. Write \(\gid(G)\) for its minimum
+cardinality. A graph admits an identifying code precisely when it is
+\emph{closed-twin-free}: distinct vertices have distinct closed
+neighborhoods.
+
+A vertex is \emph{always-forced} if it belongs to every identifying
+code, and \emph{minimum-forced} if it belongs to every minimum identifying
+code. It is \emph{proper-minimum-forced} if it is minimum-forced but
+not always-forced. Let \(\pf(G)\) count these vertices.
+
+Junnila, Laihonen and Miikonen \cite[Theorem 13]{jlm} proved
+\begin{equation}
+ \frac{\pf(G)}2+\gid(G)\leq n
+ \label{eq:known}
+\end{equation}
+for connected, nontrivial, closed-twin-free graphs. Since
+\(\pf(G)\leq\gid(G)\), this gives \(\pf(G)\leq2n/3\).
+Their Example 1 provides graphs with \(2n/3-1\) proper-minimum-forced
+vertices for every \(n\geq9\) divisible by three. Their concluding
+question leaves open whether the upper endpoint can occur. We exclude it.
+
+\begin{theorem}\label{thm:main}
+Every nonempty closed-twin-free graph \(G\) of order \(n\) satisfies
+\[
+ \pf(G)<\frac{2n}{3},\qquad\text{equivalently}\qquad
+ \pf(G)\leq\left\lceil\frac{2n}{3}\right\rceil-1.
+\]
+For every \(n\geq9\) divisible by three, equality in the integer bound
+is attained by the graphs of \cite[Example 1]{jlm}.
+\end{theorem}
+
+\section{Colour graphs and equality structure}
+
+We recall the colour-graph framework of \cite{jlm} and include the
+arguments needed below. Given an identifying code \(S\), adjoin an
+auxiliary vertex \(\bot\) with signature \(I_S(\bot)=\varnothing\).
+Join two vertices when their signatures have symmetric difference
+\(\{c\}\), and colour this edge \(c\). Denote the resulting graph by
+\(G_S\). Its signature map, including \(\bot\), is injective.
+
+\begin{lemma}\label{lem:colours}
+Suppose \(G\) is connected and nontrivial, and \(S\) is a minimum
+identifying code. Every colour in \(S\) occurs in \(G_S\), and every
+proper-minimum-forced colour occurs at least twice. Any subgraph of
+\(G_S\) with at most two edges of each colour is a bipartite cactus.
+\end{lemma}
+\begin{proof}
+If colour \(c\) does not occur, deleting \(c\) preserves every
+distinction, including distinctions from the empty signature,
+contradicting minimality. Suppose a proper-minimum-forced colour \(c\)
+has exactly one edge \(xy\). If both endpoints are graph vertices,
+the fact that \(c\) is not always-forced implies that
+\(N[x]\triangle N[y]\) contains a vertex \(u\ne c\): otherwise
+\(c\) would be indispensable in every identifying code. Necessarily
+\(u\notin S\), since the two signatures differ only in \(c\).
+Replacing \(c\) by \(u\) repairs the sole distinction lost upon
+deleting \(c\).
+
+If the edge is \(\bot x\), choose \(u\in N[x]\setminus\{c\}\),
+which is possible since \(G\) is connected and nontrivial. Again
+\(u\notin S\), and the replacement repairs the only lost distinction,
+now between \(x\) and the empty signature. Adding a detector cannot
+destroy any surviving distinction. Either case contradicts the
+minimum-forcedness of \(c\).
+
+For the cactus assertion, suppose a subgraph with at most two edges
+of each colour contains three internally disjoint paths between
+distinct vertices \(x,y\). Choose a colour
+\(c\in I_S(x)\triangle I_S(y)\), a nonempty set. Each path changes
+coordinate \(c\) an odd number of times, requiring at least three
+different \(c\)-coloured edges. This is impossible. Thus the subgraph
+has no theta, so its cycles are edge-disjoint and any two cycles
+meet in at most one vertex. It is bipartite because each edge
+reverses signature parity. Each colour occurs an even number of
+times on every cycle.
+\end{proof}
+
+For completeness, these observations recover \eqref{eq:known}.
+Write \(p=\pf(G)\) and \(\gamma=\gid(G)\), and take a minimum
+code \(S\). Select two edges of each proper-minimum-forced colour
+and one of every other colour, retaining all \(n+1\) vertices.
+The resulting spanning cactus \(H\) has \(\gamma+p\) edges.
+Each cycle uses at least two doubled colours, and no colour can
+belong to two cycles. If \(t\) is the number of cycles and \(q\)
+the number of components, then \(t\leq p/2\) and
+\[
+ n+1=\gamma+p-t+q\geq\gamma+p/2+1.
+\]
+
+Now assume \(p=2n/3\). The inequalities
+\(p\leq\gamma\leq n-p/2\) force \(p=\gamma\). Integrality gives
+\(n=3k\). Every minimum code must contain the same \(2k\)
+proper-minimum-forced vertices and have size \(2k\), so the minimum
+code \(S\) is unique and all its members are proper-minimum-forced.
+
+Select exactly two edges of each colour. The resulting \(H\) has
+\(4k\) edges and \(3k+1\) vertices. The cactus identity gives
+\(t=k+q-1\), while bipartiteness and edge-disjointness give
+\(4t\leq4k\). Therefore \(q=1\) and \(t=k\). Every cycle is a
+square, and every edge lies on a cycle. Each square uses two
+colours twice, and different squares have disjoint colour pairs.
+
+\section{Exchanges excluding equality}
+
+Root this square cactus at \(\bot\). Consider a terminal square,
+attached toward the root at a vertex with signature \(T\), and
+denote its colours by \(c,d\). Neither colour occurs on the route
+from \(\bot\) to the attachment, so neither belongs to \(T\).
+Its other three signatures are
+\[
+ T\cup\{c\},\quad T\cup\{d\},\quad T\cup\{c,d\}.
+\]
+Write their vertices as \(v_c,v_d,v_{cd}\). Since the square is
+terminal and its colours occur nowhere else in \(H\), no outside
+signature contains \(c\) or \(d\). This follows by propagating
+the actual signatures along paths in the connected spanning graph
+\(H\); it does not require \(H=G_S\).
+
+The detector vertex \(c\) must be \(v_c\) or \(v_{cd}\), because
+its own signature contains \(c\). Similarly, \(d\) is \(v_d\) or
+\(v_{cd}\). If \(c=v_{cd}\), then \(d=v_d\). The signature at
+\(c\) contains \(d\), but that at \(d\) lacks \(c\), contradicting
+symmetry of adjacency between detectors. The symmetric alternative
+is also impossible. Hence \(c=v_c\) and \(d=v_d\).
+
+For each \(a\in T\), the detector vertex \(a\) is adjacent to both
+\(c\) and \(d\). Its signature therefore contains both coordinates,
+forcing \(a=v_{cd}\). Distinct coordinates represent distinct
+vertices, so \(|T|\leq1\).
+
+Suppose \(T=\{a\}\). Then \(a=v_{cd}\). Let \(u\) be the
+attachment vertex. Since \(I_S(u)=\{a\}\) and \(u\ne a\),
+self-membership shows \(u\notin S\). Replace \(c\) by \(u\),
+and write \(U\) for this newly selected detector coordinate. The
+four local signatures become
+\[
+\begin{array}{ll}
+ I'(c)=\{a\}, & I'(d)=\{a,d\},\\
+ I'(a)=\{a,d,U\}, & I'(u)=\{a,U\}.
+\end{array}
+\]
+Indeed, \(u\) is adjacent among old detectors only to \(a\).
+These signatures are nonempty and distinct. Every outside vertex
+originally had neither \(c\) nor \(d\), and retains its entire
+old signature, possibly gaining \(U\). Outside vertices thus
+remain dominated and mutually distinguished. They cannot collide
+with a displayed signature containing \(d\). A collision with
+\(\{a\}\) or \(\{a,U\}\) would require an old signature
+\(\{a\}\), whose unique vertex was \(u\). Thus
+\(S\setminus\{c\}\cup\{u\}\) is a second minimum identifying
+code, a contradiction.
+
+If a square is not incident with \(\bot\), a deepest descendant
+square has an attachment different from \(\bot\). Its attachment
+signature is nonempty, giving the preceding contradiction.
+Therefore all squares are incident with \(\bot\), and the
+signatures are exactly
+\[
+ \{a_i\},\quad\{b_i\},\quad\{a_i,b_i\},
+ \qquad 1\leq i\leq k,
+\]
+for disjoint coordinate pairs. The same detector-assignment argument
+places \(a_i,b_i\) at their singleton-signature vertices. Let \(x_i\)
+be the remaining vertex of signature \(\{a_i,b_i\}\). These
+signatures force \(a_i,b_i\) to be private leaves at \(x_i\).
+The only unspecified edges form a graph \(F\) on the centres
+\(x_1,\ldots,x_k\).
+
+If \(x_i x_j\in E(F)\), replace \(a_i,a_j\) by \(x_i,x_j\).
+At \(a_i,b_i,x_i,a_j,b_j,x_j\), the new signatures are respectively
+\[
+\begin{array}{lll}
+ \{x_i\},&\{b_i,x_i\},&\{b_i,x_i,x_j\},\\
+ \{x_j\},&\{b_j,x_j\},&\{b_j,x_i,x_j\}.
+\end{array}
+\]
+They are nonempty and distinct. Each other leaf retains its
+singleton signature, and each other centre retains its two
+private leaf coordinates, possibly gaining \(x_i\) or \(x_j\).
+These signatures remain distinct from one another and from the
+six displayed signatures. Again there is a second minimum code.
+
+If \(F\) has no edges, \(G\) is a disjoint union of three-vertex
+paths. Each \(a_i\) is always-forced because
+\(N[x_i]\triangle N[b_i]=\{a_i\}\), and likewise for \(b_i\).
+This contradicts proper-minimum-forcedness. Equality is therefore
+impossible for connected nontrivial \(G\).
+
+Codes on different components have nonempty signatures using disjoint
+vertex sets, so identifying codes can be chosen component by component.
+Minimum sizes add, and both types of forcedness are determined
+within each component. Hence \(\pf\) is additive. An isolated
+vertex contributes zero. Summing the strict bound over the
+nontrivial components and \(0<2/3\) over the isolated vertices
+proves \(\pf(G)<2n/3\) for every nonempty graph in the theorem.
+Finally, the graph indexed by \(r\geq1\) in
+\cite[Example 1]{jlm} has \(n=3r+6\) and
+\(\pf(G)=2r+3=2n/3-1\), proving the stated sharpness.
+\hfill\(\square\)
+
+\section{Rounding and reproducible examples}
+
+The ceiling in Theorem~\ref{thm:main} matters: the real-valued bound
+\(\pf(G)\leq2n/3-1\) does not hold for all orders. For instance,
+take \(V=\{0,\ldots,6\}\) and
+\[
+ E=\{01,03,04,06,12,14,15,23,24,25,34,36\}.
+\]
+This graph has the unique minimum code \(\{0,1,2,3\}\) and no
+always-forced vertices, so \(\pf(G)=4>11/3\). The accompanying
+\texttt{verify\_forced\_bound.py} checks all subsets of this graph
+and the first three sharpness examples of \cite{jlm}. These checks
+illustrate the result; the proof above is independent of enumeration.
+We do not determine the exact extremal value at every order not
+divisible by three.
+
+\section{A rooted counting identity}
+All graphs are finite, simple and undirected. A set $B$ identifies a graph
+$F$ if the signatures $N_F[v]\cap B$ are nonempty and pairwise distinct.
+Let $Z_F(t)=\sum_B t^{|B|}$ over identifying sets. Fix a root $a\in V(F)$.
+Define $P_+(t)$ and $P_-(t)$ by the same sum, testing signatures only at
+$V(F)\setminus\{a\}$. Count $B$ in $P_+$ if $a\in B$ and in $P_-$ otherwise.
+The neighborhoods are still those of $F$. Form $F_r$ by attaching $r$ disjoint
+triples $x_i,z_i,y_i$ with edges $x_i z_i,y_i z_i,az_i$.
+
+\begin{theorem}\label{thm:root}
+For every rooted graph $F$ and $r\geq0$,
+\[
+Z_{F_r}(t)=t^{2r}\left[Z_F(t)+\big((3+t)^r-1\big)P_+(t)
+                              +\big((1+t)^r-1\big)P_-(t)\right].
+\]
+\end{theorem}
+\begin{proof}
+Fix the selected old vertices $B$. If a centre $z_i$ is omitted, both leaves
+must be selected for coverage. If $z_i$ is selected, the leaves must be
+distinguished, so at least one is selected. Selecting both always works
+locally. Selecting just one works exactly when $a\in B$, since the centre
+and the selected leaf otherwise have equal signatures.
+
+When all centres are omitted, the old vertices require an ordinary identifying
+set. When at least one centre is selected, only $a$ among old vertices sees
+a centre. All other old signatures must therefore be distinct and nonempty,
+and this condition suffices. Indeed, every new vertex sees a selected vertex
+in its own triple, and sees none in the other triples. The only new signature
+without a leaf coordinate that could equal the signature of $a$ is $\{z_i\}$
+at an omitted leaf. This requires $a\in B$, so the signature of $a$ contains
+$a$ as well. After factoring out $t^2$, a triple contributes $3+t$ or $1+t$
+according as $a$ is selected or omitted. Subtract the all-centres-omitted
+choice in each product. This gives the formula.
+\end{proof}
+
+
+\section{Two connected families and the cost of one extra detector}
+Write $\gamma$ for the minimum identifying-code size. A vertex is
+\emph{proper-minimum-forced} if it belongs to every minimum code and can be
+omitted from some identifying code. Let $p=\pf(G)$ count these vertices.
+For each core below the root is $0$, labels start at $0$, and $ij$ denotes
+the undirected edge $\{i,j\}$.
+\[
+\begin{array}{ccl}
+ |V(F)| & \text{unique minimum set }S & E(F)\\ \midrule
+ 7 & \{1,3,4\}   & 03,04,12,13,14,36,45\\
+ 8 & \{1,3,5,7\} & 07,12,15,16,23,34,47,57 .
+\end{array}
+\]
+Each core consists of an even cycle with pendant leaves. All $F_r$ are
+therefore connected, bipartite and unicyclic.
+
+\begin{theorem}\label{thm:family}
+For the seven-vertex core and all $r\geq0$, $\gamma=\pf(F_r)=3+2r$.
+There are exactly $6\cdot3^r+r+3$ codes of size $\gamma+1$.
+For the eight-vertex core, $\gamma=\pf(F_r)=4+2r$, with exactly
+$10\cdot3^r+6r+5$ codes of size $\gamma+1$. In both families the unique
+minimum code consists of $S$ and all $2r$ new leaves.
+\end{theorem}
+\begin{proof}
+The following finite core data list coefficients in ascending degree, starting
+at $t^{|S|}$. All earlier coefficients vanish. They can be obtained by taking
+each of $2^7$ or $2^8$ masks, intersecting it with each closed neighborhood,
+and testing nonemptiness and distinctness on the indicated vertices.
+\[
+\begin{array}{c|lll}
+ |V(F)| & Z_F & P_+ & P_-\\ \midrule
+ 7 &(1,9,16,7,1)&(0,6,11,6,1)&(1,7,5,1,0)\\
+ 8 &(1,15,22,8,1)&(0,10,17,7,1)&(6,16,7,1,0)
+\end{array}
+\]
+In Theorem~\ref{thm:root} the second term begins above degree $|S|+2r$,
+as does the third (its factor has constant term zero). The first term
+therefore gives the asserted unique code. Taking the next coefficient
+gives the two displayed counts. Finally, the coefficient of $t^{|V(F)|-1}$
+in $Z_F$ is $|V(F)|$ in each row. Hence every old vertex can be
+omitted by choosing an identifying set on $F$ and both leaves of every
+triple. To omit a particular new leaf, select all old vertices and, in
+that triple, the centre and the other leaf. Use both leaves elsewhere.
+This proves properness of every member of the unique minimum code.
+\end{proof}
+
+For the maximum $M(n)$ of $p$ over connected identifiable graphs of order $n$,
+the Junnila--Laihonen--Miikonen bound $p\leq 2n/3$ and the two constructions
+already give, for every $k\geq2$,
+\[
+2k-1\le M(3k+1)\le 2k,\qquad
+2k\le M(3k+2)\le 2k+1 .
+\]
+The upper endpoints of these intervals follow directly from \cite{jlm}. The strict
+bound in Theorem~\ref{thm:main} and Example~1 of \cite{jlm} give
+$M(3k)=2k-1$ for $k\geq3$. The remaining intervals each have width one.
+
+
+\section{The obstruction at deficit one}
+The rounding example has edges $01$, $03$, $04$, $06$, $12$, $14$, $15$,
+$23$, $24$, $25$, $34$, $36$ and unique minimum set
+$S=\{0,1,2,3\}$. Repeating the branch construction at any single root
+cannot lift this witness to $p=4+2r$ when $r\ge1$. If $a\in S$, the set
+$S$ contributes to $[t^4]P_+$. For roots $4,5,6$ the same coefficients
+are respectively $12,2,2$ by the core test above. In every case
+$S$ extends using both leaves in every triple. A second code of this size
+exists by selecting one centre and just one of its leaves using an appropriate
+root-containing four-set. Consequently either $\gamma<4+2r$ or the
+intersection of the minimum codes has fewer than $4+2r$ vertices.
+
+For an independent restriction on a possible extremal graph, consider a
+connected, nontrivial, identifiable $G$ with minimum code $S$. Append an empty
+signature to the $n$ vertex signatures. Join signatures differing by one
+coordinate and colour their edge by that coordinate. Select two edges for
+each proper-minimum-forced coordinate and one for each other coordinate of
+$S$, retaining all $n+1$ vertices. The multiplicity lemma of \cite{jlm}, also
+proved in Lemma~\ref{lem:colours}, permits this selection. The resulting $H$
+is a bipartite cactus. Indeed a theta subgraph would have to flip a coordinate
+on each of three internally disjoint paths with the same distinct endpoints.
+
+\begin{theorem}
+Set $\delta=2n-3p$ and $h=|S|-p$. If $H$ has $q$ components and $b$ bridges,
+then, summing over its simple cycles,
+\[
+2\delta=4h+4(q-1)+(b-h)+\sum_C (|C|-4).
+\]
+In particular if $n=3k+2$ and $p=2k+1$, then the minimum code is unique,
+and \emph{every} such spanning $H$ is connected with exactly $k$ cycles.
+It consists either of $k$ squares and two bridges of one common colour, or
+of $k-1$ squares and one hexagon with no bridges. The latter requires $k\ge1$.
+\end{theorem}
+\begin{proof}
+Write $e=2p+h$ for the number of edges. Every colour flips evenly often
+on any cycle. The $h$ singly selected colours are therefore bridges, so
+$b\ge h$. There are $e-(n+1)+q$ cycles, all edge-disjoint, all of even
+length at least four. Substitute this count in $e=b+\sum_C|C|$ and rearrange.
+If $\delta=1$, nonnegativity forces $h=0,q=1$ and
+$b+\sum_C(|C|-4)=2$. Now $|S|=p$ gives uniqueness. Every colour occurs
+twice. If one edge of a colour lies on a cycle, both lie on that cycle,
+so the bridges in the first case are a same-colour pair. The cycle count
+follows from $e=4k+2$.
+\end{proof}
+
+\paragraph{Computational checks for the extension.} \texttt{verify\_branches.py} checks the complete code-size distributions for both cores with zero to three branches and all labelled rooted graphs on at most four vertices with one or two branches.
+
+\paragraph{Acknowledgments.} The author thanks OpenAI Codex (GPT-6.1 Sol during initial exploration, GPT-6 Astra for the original mathematical work and GPT-6.2 Astra for the extensions) for assistance with literature searches, derivations, computation, verification code and drafting. The author is responsible for this public working paper.
+
+\begin{thebibliography}{9}
+\bibitem{jlm}
+V. Junnila, T. Laihonen, and H. Miikonen.
+\newblock On the vertices that belong to all minimum identifying codes.
+\newblock \href{https://arxiv.org/abs/2609.09851}{arXiv:2609.09851v1}, 2026.
+\bibitem{feng} M. Feng and K. Wang, Identifying codes of corona product graphs,
+\emph{Discrete Applied Mathematics} 169 (2014), 88--96.
+\href{https://arxiv.org/abs/1301.4295}{arXiv:1301.4295}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,221 @@
+{
+  "rows": [
+    {
+      "residue": 0,
+      "slack": 0,
+      "denominator_exponent": 1,
+      "numerator": [
+        0,
+        30
+      ]
+    },
+    {
+      "residue": 1,
+      "slack": 6,
+      "denominator_exponent": 7,
+      "numerator": [
+        1,
+        12192,
+        73549,
+        -104615,
+        17985,
+        50263,
+        -14721,
+        -29137,
+        30382,
+        -12159,
+        1860
+      ]
+    },
+    {
+      "residue": 2,
+      "slack": 2,
+      "denominator_exponent": 3,
+      "numerator": [
+        4,
+        72,
+        2,
+        -94,
+        78,
+        -22
+      ]
+    },
+    {
+      "residue": 3,
+      "slack": 3,
+      "denominator_exponent": 4,
+      "numerator": [
+        12,
+        212,
+        44,
+        -28
+      ]
+    },
+    {
+      "residue": 4,
+      "slack": 4,
+      "denominator_exponent": 5,
+      "numerator": [
+        240,
+        3210,
+        -2166,
+        10,
+        1168,
+        -494,
+        208,
+        -184,
+        110,
+        -22
+      ]
+    },
+    {
+      "residue": 5,
+      "slack": 5,
+      "denominator_exponent": 6,
+      "numerator": [
+        325,
+        10290,
+        -2615,
+        -10910,
+        12495,
+        -6570,
+        2115,
+        -330
+      ]
+    },
+    {
+      "residue": 6,
+      "slack": 1,
+      "denominator_exponent": 2,
+      "numerator": [
+        12,
+        8
+      ]
+    },
+    {
+      "residue": 7,
+      "slack": 2,
+      "denominator_exponent": 3,
+      "numerator": [
+        56,
+        104
+      ]
+    },
+    {
+      "residue": 8,
+      "slack": 3,
+      "denominator_exponent": 4,
+      "numerator": [
+        336,
+        108,
+        -152,
+        104,
+        -112,
+        36
+      ]
+    },
+    {
+      "residue": 9,
+      "slack": 4,
+      "denominator_exponent": 5,
+      "numerator": [
+        765,
+        1723,
+        -4546,
+        4586,
+        -2347,
+        459
+      ]
+    }
+  ],
+  "period_ten_omission_masks": [
+    [
+      0,
+      5,
+      4,
+      16,
+      6,
+      0,
+      12,
+      1,
+      4,
+      20
+    ],
+    [
+      0,
+      5,
+      20,
+      0,
+      6,
+      0,
+      20,
+      5,
+      0,
+      12
+    ],
+    [
+      0,
+      6,
+      16,
+      4,
+      5,
+      0,
+      20,
+      4,
+      1,
+      12
+    ]
+  ],
+  "simple_cycles_by_slack": [
+    3,
+    2,
+    21,
+    102,
+    784,
+    3110,
+    13741
+  ],
+  "direct_counts_n5_to_45": [
+    325,
+    12,
+    56,
+    336,
+    765,
+    30,
+    12199,
+    84,
+    260,
+    4410,
+    12240,
+    32,
+    272,
+    1452,
+    5548,
+    30,
+    158921,
+    242,
+    1012,
+    17484,
+    65950,
+    52,
+    648,
+    3640,
+    15544,
+    30,
+    751688,
+    384,
+    2508,
+    45730,
+    207690,
+    72,
+    1184,
+    7296,
+    34476,
+    30,
+    2369390,
+    588,
+    4988,
+    97878,
+    509310
+  ]
+}

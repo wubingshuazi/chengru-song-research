@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the individual paper title, author, release tag, commit, and repository URL."
+title: "Research manuscripts in safety engineering and graph theory"
+type: dataset
+authors:
+  - family-names: Song
+    given-names: Chengru
+    email: songchengru107@gmail.com
+    affiliation: University of Emergency Management
+version: "1.0.0"
+repository-code: "https://github.com/wubingshuazi/chengru-song-research"

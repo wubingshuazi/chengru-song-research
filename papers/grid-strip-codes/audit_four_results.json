@@ -1,0 +1,580 @@
+{
+  "seeds": [
+    {
+      "cycle": false,
+      "word": "00600",
+      "omissions": 2,
+      "distance": 3
+    },
+    {
+      "cycle": false,
+      "word": "006000",
+      "omissions": 2,
+      "distance": 3
+    },
+    {
+      "cycle": false,
+      "word": "0028200",
+      "omissions": 3,
+      "distance": 3
+    },
+    {
+      "cycle": false,
+      "word": "00600600",
+      "omissions": 4,
+      "distance": 3
+    },
+    {
+      "cycle": false,
+      "word": "002820600",
+      "omissions": 5,
+      "distance": 3
+    },
+    {
+      "cycle": false,
+      "word": "0060240600",
+      "omissions": 6,
+      "distance": 3
+    },
+    {
+      "cycle": true,
+      "word": "06042",
+      "omissions": 4,
+      "distance": 3
+    },
+    {
+      "cycle": true,
+      "word": "028206",
+      "omissions": 5,
+      "distance": 3
+    },
+    {
+      "cycle": true,
+      "word": "0282060",
+      "omissions": 5,
+      "distance": 3
+    },
+    {
+      "cycle": true,
+      "word": "02820602",
+      "omissions": 6,
+      "distance": 3
+    },
+    {
+      "cycle": true,
+      "word": "028206042",
+      "omissions": 7,
+      "distance": 3
+    },
+    {
+      "cycle": true,
+      "word": "0282060282",
+      "omissions": 8,
+      "distance": 3
+    }
+  ],
+  "exact": [
+    {
+      "cycle": false,
+      "n": 5,
+      "max_omissions": 2
+    },
+    {
+      "cycle": false,
+      "n": 6,
+      "max_omissions": 2
+    },
+    {
+      "cycle": false,
+      "n": 7,
+      "max_omissions": 3
+    },
+    {
+      "cycle": false,
+      "n": 8,
+      "max_omissions": 4
+    },
+    {
+      "cycle": false,
+      "n": 9,
+      "max_omissions": 5
+    },
+    {
+      "cycle": false,
+      "n": 10,
+      "max_omissions": 6
+    },
+    {
+      "cycle": false,
+      "n": 11,
+      "max_omissions": 7
+    },
+    {
+      "cycle": false,
+      "n": 12,
+      "max_omissions": 7
+    },
+    {
+      "cycle": false,
+      "n": 13,
+      "max_omissions": 8
+    },
+    {
+      "cycle": false,
+      "n": 14,
+      "max_omissions": 9
+    },
+    {
+      "cycle": false,
+      "n": 15,
+      "max_omissions": 10
+    },
+    {
+      "cycle": false,
+      "n": 16,
+      "max_omissions": 11
+    },
+    {
+      "cycle": false,
+      "n": 17,
+      "max_omissions": 12
+    },
+    {
+      "cycle": false,
+      "n": 18,
+      "max_omissions": 12
+    },
+    {
+      "cycle": false,
+      "n": 19,
+      "max_omissions": 13
+    },
+    {
+      "cycle": false,
+      "n": 20,
+      "max_omissions": 14
+    },
+    {
+      "cycle": false,
+      "n": 21,
+      "max_omissions": 15
+    },
+    {
+      "cycle": false,
+      "n": 22,
+      "max_omissions": 16
+    },
+    {
+      "cycle": false,
+      "n": 23,
+      "max_omissions": 17
+    },
+    {
+      "cycle": false,
+      "n": 24,
+      "max_omissions": 17
+    },
+    {
+      "cycle": false,
+      "n": 25,
+      "max_omissions": 18
+    },
+    {
+      "cycle": false,
+      "n": 26,
+      "max_omissions": 19
+    },
+    {
+      "cycle": false,
+      "n": 27,
+      "max_omissions": 20
+    },
+    {
+      "cycle": false,
+      "n": 28,
+      "max_omissions": 21
+    },
+    {
+      "cycle": false,
+      "n": 29,
+      "max_omissions": 22
+    },
+    {
+      "cycle": false,
+      "n": 30,
+      "max_omissions": 22
+    },
+    {
+      "cycle": true,
+      "n": 5,
+      "max_omissions": 4
+    },
+    {
+      "cycle": true,
+      "n": 6,
+      "max_omissions": 5
+    },
+    {
+      "cycle": true,
+      "n": 7,
+      "max_omissions": 5
+    },
+    {
+      "cycle": true,
+      "n": 8,
+      "max_omissions": 6
+    },
+    {
+      "cycle": true,
+      "n": 9,
+      "max_omissions": 7
+    },
+    {
+      "cycle": true,
+      "n": 10,
+      "max_omissions": 8
+    },
+    {
+      "cycle": true,
+      "n": 11,
+      "max_omissions": 9
+    },
+    {
+      "cycle": true,
+      "n": 12,
+      "max_omissions": 10
+    },
+    {
+      "cycle": true,
+      "n": 13,
+      "max_omissions": 10
+    },
+    {
+      "cycle": true,
+      "n": 14,
+      "max_omissions": 11
+    },
+    {
+      "cycle": true,
+      "n": 15,
+      "max_omissions": 12
+    },
+    {
+      "cycle": true,
+      "n": 16,
+      "max_omissions": 13
+    },
+    {
+      "cycle": true,
+      "n": 17,
+      "max_omissions": 14
+    },
+    {
+      "cycle": true,
+      "n": 18,
+      "max_omissions": 15
+    },
+    {
+      "cycle": true,
+      "n": 19,
+      "max_omissions": 15
+    },
+    {
+      "cycle": true,
+      "n": 20,
+      "max_omissions": 16
+    },
+    {
+      "cycle": true,
+      "n": 21,
+      "max_omissions": 17
+    },
+    {
+      "cycle": true,
+      "n": 22,
+      "max_omissions": 18
+    },
+    {
+      "cycle": true,
+      "n": 23,
+      "max_omissions": 19
+    },
+    {
+      "cycle": true,
+      "n": 24,
+      "max_omissions": 20
+    },
+    {
+      "cycle": true,
+      "n": 25,
+      "max_omissions": 20
+    },
+    {
+      "cycle": true,
+      "n": 26,
+      "max_omissions": 21
+    },
+    {
+      "cycle": true,
+      "n": 27,
+      "max_omissions": 22
+    },
+    {
+      "cycle": true,
+      "n": 28,
+      "max_omissions": 23
+    },
+    {
+      "cycle": true,
+      "n": 29,
+      "max_omissions": 24
+    },
+    {
+      "cycle": true,
+      "n": 30,
+      "max_omissions": 25
+    }
+  ],
+  "insertions": [
+    {
+      "cycle": false,
+      "n": 11,
+      "seed": "00600"
+    },
+    {
+      "cycle": false,
+      "n": 17,
+      "seed": "00600"
+    },
+    {
+      "cycle": false,
+      "n": 23,
+      "seed": "00600"
+    },
+    {
+      "cycle": false,
+      "n": 65,
+      "seed": "00600"
+    },
+    {
+      "cycle": false,
+      "n": 12,
+      "seed": "006000"
+    },
+    {
+      "cycle": false,
+      "n": 18,
+      "seed": "006000"
+    },
+    {
+      "cycle": false,
+      "n": 24,
+      "seed": "006000"
+    },
+    {
+      "cycle": false,
+      "n": 66,
+      "seed": "006000"
+    },
+    {
+      "cycle": false,
+      "n": 13,
+      "seed": "0028200"
+    },
+    {
+      "cycle": false,
+      "n": 19,
+      "seed": "0028200"
+    },
+    {
+      "cycle": false,
+      "n": 25,
+      "seed": "0028200"
+    },
+    {
+      "cycle": false,
+      "n": 67,
+      "seed": "0028200"
+    },
+    {
+      "cycle": false,
+      "n": 14,
+      "seed": "00600600"
+    },
+    {
+      "cycle": false,
+      "n": 20,
+      "seed": "00600600"
+    },
+    {
+      "cycle": false,
+      "n": 26,
+      "seed": "00600600"
+    },
+    {
+      "cycle": false,
+      "n": 68,
+      "seed": "00600600"
+    },
+    {
+      "cycle": false,
+      "n": 15,
+      "seed": "002820600"
+    },
+    {
+      "cycle": false,
+      "n": 21,
+      "seed": "002820600"
+    },
+    {
+      "cycle": false,
+      "n": 27,
+      "seed": "002820600"
+    },
+    {
+      "cycle": false,
+      "n": 69,
+      "seed": "002820600"
+    },
+    {
+      "cycle": false,
+      "n": 16,
+      "seed": "0060240600"
+    },
+    {
+      "cycle": false,
+      "n": 22,
+      "seed": "0060240600"
+    },
+    {
+      "cycle": false,
+      "n": 28,
+      "seed": "0060240600"
+    },
+    {
+      "cycle": false,
+      "n": 70,
+      "seed": "0060240600"
+    },
+    {
+      "cycle": true,
+      "n": 11,
+      "seed": "06042"
+    },
+    {
+      "cycle": true,
+      "n": 17,
+      "seed": "06042"
+    },
+    {
+      "cycle": true,
+      "n": 23,
+      "seed": "06042"
+    },
+    {
+      "cycle": true,
+      "n": 65,
+      "seed": "06042"
+    },
+    {
+      "cycle": true,
+      "n": 12,
+      "seed": "028206"
+    },
+    {
+      "cycle": true,
+      "n": 18,
+      "seed": "028206"
+    },
+    {
+      "cycle": true,
+      "n": 24,
+      "seed": "028206"
+    },
+    {
+      "cycle": true,
+      "n": 66,
+      "seed": "028206"
+    },
+    {
+      "cycle": true,
+      "n": 13,
+      "seed": "0282060"
+    },
+    {
+      "cycle": true,
+      "n": 19,
+      "seed": "0282060"
+    },
+    {
+      "cycle": true,
+      "n": 25,
+      "seed": "0282060"
+    },
+    {
+      "cycle": true,
+      "n": 67,
+      "seed": "0282060"
+    },
+    {
+      "cycle": true,
+      "n": 14,
+      "seed": "02820602"
+    },
+    {
+      "cycle": true,
+      "n": 20,
+      "seed": "02820602"
+    },
+    {
+      "cycle": true,
+      "n": 26,
+      "seed": "02820602"
+    },
+    {
+      "cycle": true,
+      "n": 68,
+      "seed": "02820602"
+    },
+    {
+      "cycle": true,
+      "n": 15,
+      "seed": "028206042"
+    },
+    {
+      "cycle": true,
+      "n": 21,
+      "seed": "028206042"
+    },
+    {
+      "cycle": true,
+      "n": 27,
+      "seed": "028206042"
+    },
+    {
+      "cycle": true,
+      "n": 69,
+      "seed": "028206042"
+    },
+    {
+      "cycle": true,
+      "n": 16,
+      "seed": "0282060282"
+    },
+    {
+      "cycle": true,
+      "n": 22,
+      "seed": "0282060282"
+    },
+    {
+      "cycle": true,
+      "n": 28,
+      "seed": "0282060282"
+    },
+    {
+      "cycle": true,
+      "n": 70,
+      "seed": "0282060282"
+    }
+  ]
+}

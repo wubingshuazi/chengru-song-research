@@ -1,0 +1,755 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\err}{\gamma_{\mathrm{err}}}
+\title{Error-correcting identifying codes on grid strips of heights three, four, and five}
+\author{Chengru Song\\[3pt]
+\small University of Emergency Management\\
+\small Sanhe, Hebei, China\\
+\small\texttt{songchengru107@gmail.com}}
+\date{2 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give exact minimum sizes of single-error-correcting identifying codes on
+square-grid strips of heights three, four, and five with either open or
+circular ends, including all lengths \mbox{\(n\geq5\)}.
+At heights three and four, the lower bounds count
+omitted vertices between successive columns of prescribed types. At
+height four, twelve small layouts and a six-column insertion give
+constructions at every length. When the circular strip has \(6k\)
+columns, we characterize all optimal codes and show that there are
+exactly \(6\cdot2^k\) of them on the labelled graph. At height five,
+an independently checked finite-state certificate gives exact formulas
+with period-ten corrections. We count all optimal labelled five-row cylinders at every circumference and classify the three templates at multiples of ten. As a consequence,
+the minimum densities on the corresponding doubly infinite strips
+are \(5/6\), \(19/24\), and \(19/25\).
+\end{abstract}
+
+\section{Problem and result}
+
+Let \(P_n\) and \(C_n\) denote the path and cycle on \(n\) vertices. A strip
+has \(h\) rows and \(n\) columns and is either \(P_h\square P_n\) or
+\(P_h\square C_n\), where \(\square\) denotes the Cartesian product.
+For a set \(S\) of detector vertices, the signature of a single fault at
+\(v\) is \(I(v)=S\cap N[v]\), with \(N[v]\) the closed neighborhood of \(v\).
+The signature of the no-fault state is empty. A detector bit may flip
+from either value to the other. The system can identify every state
+after at most one flip exactly when the signatures have pairwise
+Hamming distance at least three. Indeed, their radius-one Hamming
+balls must be disjoint. Equivalently,
+\begin{equation}
+ |S\cap N[v]|\geq 3\quad(v\in V),\qquad
+ |S\cap (N[u]\mathbin{\triangle} N[v])|\geq 3\quad(u\ne v).
+ \label{eq:code}
+\end{equation}
+Write \(\err(G)\) for the smallest size of such a set on \(G\).
+
+These are single-error-correcting identifying codes in the sense of
+Jean and Seo \cite[Theorem 2.1]{jeanerr}. The same conditions define
+\(1\)-vertex-robust \(1\)-identifying codes of level three in
+\cite{honkala}. Equivalently, deleting any set of at most two
+detectors leaves an ordinary identifying code on the original graph:
+deletion must leave each signature and each symmetric difference
+nonempty. This is also a \(2\)-redundant identifying code in the
+terminology of \cite[Theorem 2.8]{jeanking}. Thus the code model itself
+is established.
+
+For the full infinite square grid, Honkala and Laihonen
+\cite[Theorem 5]{honkala} record the density \(2/3\), attributing the
+level-three case to Laihonen \cite{laihonen}. Jean and Seo
+\cite[Theorem 4.1]{jeanerr} give the density \(7/8\) on the infinite
+two-row ladder.
+The finite-cylinder results of \cite{jeanred} concern survival after
+deletion of one detector, with coverage and separation thresholds
+both equal to two. The strip results of \cite{bouznif}
+treat ordinary identification and related domination problems;
+their general local-state approach is distinct from the elementary
+omission counts used below at heights three and four. We also use a
+finite-state method at height five, providing an independently
+reconstructed exact certificate rather than claiming the method itself
+as new. Jiang \cite{jiang} obtained density \(19/50\), with a
+period-ten optimum, for ordinary identifying codes on the five-row
+strip. These threshold-one results do not imply the threshold-three
+formulas below.
+
+\begin{theorem}\label{thm:main}
+For every integer \(n\geq 5\), the exact minimum numbers of detectors are
+\[
+\begin{array}{c@{\qquad}cc}
+\toprule
+h & \err(P_h\square P_n) & \err(P_h\square C_n)\\
+\midrule
+3 & \left\lceil(5n+3)/2\right\rceil & \left\lceil 5n/2\right\rceil\\[2pt]
+4 & \left\lceil(19n+13)/6\right\rceil & \left\lceil 19n/6\right\rceil\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\section{Local constraints}
+
+Call a vertex outside \(S\) an omission, and put \(H=V\setminus S\).
+We number rows from top to bottom and columns from left to right,
+with column indices interpreted modulo \(n\) in the circular case.
+
+\begin{lemma}\label{lem:local}
+On the strips considered here, \eqref{eq:code} is equivalent to the
+coverage conditions together with the separation conditions for
+adjacent vertices and opposite corners of unit squares. Every such
+condition involves at most four consecutive columns.
+\end{lemma}
+\begin{proof}
+For \(n\geq 5\), the closed
+neighborhoods of distinct strip vertices have at most one vertex in
+common except when the two vertices are adjacent or are opposite
+corners of a unit square. In those exceptions the intersection has
+size two. This follows by inspecting distances in the product.
+At distance two, there are two shortest paths exactly when both
+coordinates change. Once the first condition in \eqref{eq:code}
+holds, intersections of size at most one give signature distance at
+least four. It suffices to check adjacent and diagonal pairs.
+Their two neighborhoods fit within at most four consecutive
+columns. In the open case the neighborhoods are truncated at the ends.
+\end{proof}
+
+Write \(a_i,b_i\) for the vertices of an outer row and the row next
+to it, respectively, in column \(i\). At an interior column,
+\[
+ N[a_i]=\{a_{i-1},a_i,a_{i+1},b_i\},\qquad
+ N[a_i]\triangle N[a_{i+1}]
+   =\{a_{i-1},a_{i+2},b_i,b_{i+1}\}
+\]
+when both centers of the second expression are interior.
+Each of these four-element sets contains at most one omission. Thus
+two omissions in the outer row have column distance at least four.
+Two omissions in the row next to it cannot be in adjacent columns.
+An outer-row omission cannot be within two columns of any omission
+in the row next to it. Column distances in the circular case are
+measured along the shorter arc.
+
+For open ends and \(h=3,4\), every vertex in the first two and last two
+columns is a detector. The outer-row vertices of columns \(3\) and
+\(n-2\) are detectors as well. For the left end, the corner \(a_1\)
+forces \(a_1,a_2,b_1\in S\) by its closed neighborhood. If \(c_1\)
+is the third-row vertex measured from that outer row, then
+\(N[a_1]\triangle N[b_1]=\{a_2,b_2,c_1\}\) forces \(b_2\in S\).
+Also \(N[a_1]\triangle N[a_2]=\{b_1,a_3,b_2\}\) forces \(a_3\in S\).
+Applying these observations at each corner proves the claim.
+All the spacing constraints above consequently apply to the
+omissions of an open strip.
+
+\section{Three rows}
+
+First consider circular ends. If there are \(k>0\) middle-row
+omissions, let \(d_1,\ldots,d_k\) be the clockwise gaps between
+consecutive such omissions, including the gap back to the start.
+For \(k=1\) the single gap has length \(n\). The gaps are at least two
+and sum to \(n\). In a gap of length \(d\), an outer-row omission
+must be at least three columns from each end. The available positions
+are offsets \(3\) through \(d-3\) and two choices must differ by at
+least four. There are therefore at most
+\(\lfloor(d-2)/4\rfloor\) omissions per outer row in this gap.
+The total number of omissions is at most
+\[
+ k+2\sum_{j=1}^k\left\lfloor\frac{d_j-2}{4}\right\rfloor
+ \ \leq\ \sum_{j=1}^k\frac{d_j}{2}=\frac n2 .
+\]
+If the middle row has no omissions, the two outer rows together have
+at most \(2\lfloor n/4\rfloor\) omissions, which also suffices.
+
+For open ends, add fictitious middle-row omissions in columns \(1\)
+and \(n\) solely for the gap count. The forced boundary detectors
+give exactly the needed spacing from these fictitious endpoints.
+If there are \(k\) actual middle-row omissions, the \(k+1\) gaps
+sum to \(n-1\). Bounding the outer rows as before, the total number
+of actual omissions is at most
+\[
+ k+2\sum_{j=1}^{k+1}\left\lfloor\frac{d_j-2}{4}\right\rfloor
+ \leq k+\frac{n-1-2(k+1)}{2}=\frac{n-3}{2}.
+\]
+
+To attain the bounds, omit vertices only in the middle row.
+For circular ends use columns \(1,3,\ldots,2\lfloor n/2\rfloor-1\).
+For open ends use odd columns from \(3\) through \(n-2\).
+Every signature has size at least three. Away from the corners,
+an outer-row signature has size three exactly when its middle-row
+neighbor is omitted. An interior-column middle-row signature has size
+three exactly when its two horizontal neighbors are omitted; a
+middle-row endpoint has size four. Two adjacent vertices
+away from the corners cannot both have size-three signatures.
+For a diagonal pair of size-three signatures, the middle-row
+neighbor of the outer-row vertex is an omitted common vertex.
+At an open corner, every vertex sharing two closed-neighborhood
+vertices with the corner has a signature of size at least four.
+Thus no pair of size-three signatures shares two detectors.
+The local tests prove \eqref{eq:code}. The two omission counts are
+\(\lfloor n/2\rfloor\) and \(\lfloor(n-3)/2\rfloor\), as required.
+
+\section{Four rows}
+
+\subsection{Bounds on omissions}
+
+Divide the rows into two halves, each with an outer row and an inner
+row. The spacing constraints show that each half has at most one
+omission in a column and no omissions in successive columns.
+If two omissions in the same half are two columns apart, both
+lie in its inner row.
+
+Classify a column by its number of omissions, which is zero, one,
+or two. A two-omission column has a zero-omission column on each
+side. Four consecutive one-omission columns are impossible.
+Their omissions would alternate between the halves, and the
+distance-two condition within each half would put all four
+in the two inner rows. Then the inner-row vertex in the second
+column in the half of the first omission has three omissions in
+its closed neighborhood. This violates \eqref{eq:code}.
+
+Two two-omission columns cannot be two columns apart. If they were,
+all four omissions would lie in the two inner rows by the same
+distance-two condition. The adjacent inner-row vertices in the
+intervening zero-omission column would each have three detectors
+in their closed neighborhoods, including both vertices of the
+pair. Their signature distance would be two.
+
+For circular ends, a zero-omission column exists by these constraints.
+Split the cycle into blocks each ending at the next zero-omission
+column. A block contains either \(j\) one-omission columns followed
+by a zero, with \(0\leq j\leq 3\), or a two-omission column followed
+by a zero. Two blocks of the latter kind cannot be consecutive.
+Pair each such block with its successor. A paired block has \(2+j\)
+omissions in \(3+j\) columns, giving an omission fraction at most
+\(5/6\). The pairs do not overlap, since two blocks of the second
+kind cannot be consecutive. An unpaired block of the first kind has
+fraction at most \(3/4<5/6\). Hence the total number of omissions is
+at most \(\lfloor5n/6\rfloor\).
+
+For open ends, consider columns \(3\) through \(n-1\), including
+the final zero-omission column \(n-1\). Column \(2\) is a zero as well.
+This interval has length \(n-3\) and contains every omission.
+Use the same block partition and pairing from left to right. Only a
+final block with two omissions can lack a successor. Its two
+omissions in two columns exceed the \(5/6\) allowance by \(1/3\).
+Thus the total is at most \(5(n-3)/6+1/3=(5n-13)/6\).
+
+\subsection{Constructions at every length}\label{sec:seeds}
+
+Encode a column by its omission mask, using weights \(1,2,4,8\)
+from top to bottom. Each digit below is a column mask.
+For example, \(6=2+4\) omits the two inner vertices.
+The following seed words attain the two integer bounds at lengths
+\(5\) through \(10\).
+
+\begin{center}
+\begin{tabular}{rllcc}
+\toprule
+Length & Open seed & Circular seed & Open omissions & Circular omissions\\
+\midrule
+5  & \texttt{00600}      & \texttt{06042}      &2&4\\
+6  & \texttt{006000}     & \texttt{028206}     &2&5\\
+7  & \texttt{0028200}    & \texttt{0282060}    &3&5\\
+8  & \texttt{00600600}   & \texttt{02820602}   &4&6\\
+9  & \texttt{002820600}  & \texttt{028206042}  &5&7\\
+10 & \texttt{0060240600} & \texttt{0282060282} &6&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each seed, direct substitution into \eqref{eq:code} gives minimum
+signature distance exactly three, including the empty signature.
+Appendix~\ref{app:verify} specifies this finite calculation; it uses
+at most forty nonempty-state signatures per seed.
+
+The circular seed \texttt{028206} has six columns and five
+omissions. Every seed contains \texttt{028} or \texttt{060}.
+At the start of such an occurrence, insert \texttt{028206} or
+\texttt{060282}, respectively. These are rotations of the same
+circular seed. By Lemma~\ref{lem:local}, a test can cross at most one
+of the two insertion seams. At the left seam it sees the same
+first three masks as at the original occurrence. At the right seam
+it sees the end of the inserted period followed by its own first
+three masks, hence a valid cyclic window. Tests crossing neither
+seam come from the original word or the valid period. In the open
+case, the first and last three column masks remain unchanged, so
+tests with truncated end neighborhoods remain valid as well.
+Thus insertion preserves \eqref{eq:code}.
+It adds six columns and five omissions and can
+be iterated. Both floor bounds on omissions increase by five
+when \(n\) increases by six, proving attainability for all \(n\geq 5\).
+
+\section{All optimal four-row codes at lengths divisible by six}
+
+\begin{theorem}\label{thm:classification}
+Let \(k\geq1\). An omission word describes an optimal code on
+\(P_4\square C_{6k}\) if and only if, after a cyclic shift, it is a
+concatenation of \(k\) words independently chosen from
+\[
+\texttt{602820},\qquad \texttt{604140}.
+\]
+Consequently, the number of optimal codes on the labelled graph is
+\(6\cdot2^k\). This count does not identify codes under graph symmetries.
+\end{theorem}
+\begin{proof}
+An optimal code has exactly \(5k\) omissions. Equality in the
+block bound of the preceding section forces every paired block to
+have \(j=3\), since
+\[
+\frac{2+j}{3+j}=\frac56\quad\Longleftrightarrow\quad j=3.
+\]
+There can be no unpaired single-run block, whose omission fraction
+is strictly smaller. Thus the cyclic sequence of column omission
+counts is \((2,0,1,1,1,0)^k\), up to a shift.
+
+Between successive double-omission columns, the three single
+omissions alternate between halves in the order \(A,B,A\).
+The two \(A\) omissions are two columns apart and therefore lie in
+the inner row of their half. The \(B\) omission must be in the
+outer row of the opposite half; otherwise the inner vertex in its
+column and in half \(A\) has three omissions in its closed
+neighborhood. In each bordering double-omission column, the
+omission in half \(A\) is inner by the distance-two constraint.
+The other omission is also inner, since an outer omission there
+would be only three columns from the outer omission \(B\).
+Hence all double-omission masks equal \(6\). Choosing the upper
+or lower half for \(A\) gives precisely the two displayed words.
+
+Conversely, the first word is a rotation of the valid six-column
+seed, and the second is its vertical reflection. At the junction
+between any two such words, the final zero, the initial \(6\), and
+the next zero form the common triple \texttt{060}. A window of at
+most four columns cannot reach a varying mask on both sides of
+this triple. Every local test is therefore a test in one of the
+two valid periodic words. All concatenations satisfy
+\eqref{eq:code} and have \(5k\) omissions.
+
+In a labelled cylinder, the double-omission columns occupy exactly
+one of the six column residue classes modulo six. Once this class
+is chosen, the \(k\) intervening triples have two independent
+orientations each, with no duplications. The count is \(6\cdot2^k\).
+\end{proof}
+
+\section{Five rows: an exact finite certificate}\label{sec:five}
+
+For an integer \(r\), let \(\mathbf1_{r\in E}\) be one when \(r\) belongs
+to \(E\), and zero otherwise. The next result is computer-assisted:
+the finite calculations in its proof use exact integers and are
+reproducible by the accompanying standard-library verifier.
+
+\begin{theorem}\label{thm:five}
+For every \(n\geq5\),
+\[
+ \err(P_5\square C_n)=\left\lceil\frac{19n}{5}\right\rceil
+  +\mathbf1_{n\bmod10\in\{1,5\}}.
+\]
+For every \(n\geq10\),
+\[
+ \err(P_5\square P_n)=\left\lceil\frac{19n+14}{5}\right\rceil
+  +\mathbf1_{n\bmod10\in\{0,4\}}.
+\]
+At the remaining open lengths \(n=5,6,7,8,9\), the values are
+\(23,27,29,34,38\), respectively.
+\end{theorem}
+
+\subsection{The finite state space}
+
+For height five, use column masks in \(\{0,\ldots,31\}\), with row
+weights \(1,2,4,8,16\). Let \(\mathcal Q\) contain every closed
+neighborhood and every symmetric difference for the adjacent and
+diagonal pairs of Lemma~\ref{lem:local} on the doubly infinite strip.
+Each support \(Q\) imposes the omission inequality
+\begin{equation}
+ |H\cap Q|\leq |Q|-3. \label{eq:omission}
+\end{equation}
+A finite omission word is called \emph{admissible} if \eqref{eq:omission} holds
+when all columns outside the word have no omissions. Only supports
+meeting the word need to be tested, so this is a finite test.
+It is a necessary condition for every word occurring in a valid
+infinite layout, since filling exterior omissions cannot violate \eqref{eq:omission}.
+
+The states are the admissible triples \((a,b,c)\). There is an edge
+\((a,b,c)\to(b,c,d)\) precisely when \((a,b,c,d)\) is admissible,
+and its weight is the number of one bits in \(d\).
+Enumeration gives 17 admissible single masks, 306 states, and 1394
+edges. Every local support occurs within a three- or four-column
+window. Hence closed walks of length \(n\geq5\) correspond exactly
+to valid circular layouts, and their weights count omissions.
+
+For clarity about the finite computation, the verifier rebuilds the
+states from \emph{all} \(32^3\) triples. It derives their inequalities
+from the neighborhoods of a padded rectangular graph, and similarly
+checks all possible appended masks. It checks that the resulting
+states and edges agree with the supplied certificate. This
+reconstruction is independent of the template-based generator used
+to discover the certificate.
+
+\subsection{Circular lengths and density certificate}
+
+Let \(A\) be the \(306\times306\) matrix of transition weights, with
+\(-\infty\) for a missing edge, and use max-plus multiplication:
+\((AB)_{ij}=\max_t(A_{it}+B_{tj})\). The maximum number of omissions
+on the circular strip of length \(n\) is
+\[
+ \max_s(A^n)_{ss}.
+\]
+Exact evaluation verifies the entrywise identity
+\begin{equation}
+ A^{35}=A^{25}+12.\label{eq:matrix}
+\end{equation}
+Here adding 12 leaves \(-\infty\) entries unchanged. Multiplication
+by \(A\) proves the corresponding identity at every later exponent.
+Direct evaluation for \(5\leq n\leq35\) agrees with the first formula
+of Theorem~\ref{thm:five}; together with \eqref{eq:matrix}, this proves
+that formula at all lengths.
+
+The certificate also gives an integer potential \(p\) with values
+between 0 and 10 such that every edge \(s\to t\) of weight \(w\)
+satisfies
+\[
+ p(t)\geq p(s)+5w-6.
+\]
+Summation along a closed walk bounds the average omission count
+by \(6/5\). The ten-column word
+\[
+ (20,0,6,0,20,5,0,12,0,5)
+\]
+has twelve omissions and minimum signature distance three. It
+attains the bound, providing a short witness for density \(19/25\).
+The potential inequality also applies to nonclosed walks, with a
+bounded endpoint correction, and hence to nonperiodic layouts.
+
+\subsection{Open ends and completeness}
+
+The corner conditions at height five force every vertex in the
+first column to be a detector. In the second column, rows
+\(1,2,4,5\) are forced; only row 3 can be omitted. The analogous
+conditions hold at the right end. Indeed, a corner forces its
+closed neighborhood, and its comparison with the vertical neighbor
+also forces the middle vertex of the end column and the next
+inner-row vertex of the second column.
+
+Any valid finite layout can be extended to a valid infinite one
+by filling all exterior columns with detectors. Old signatures
+only acquire exterior detector coordinates, preserving their
+coverage and separation. New vertices have full neighborhoods.
+A new/old adjacent or diagonal pair across an old end has symmetric
+difference of size at least four, with at most the single possible
+omission in row 3 of the second column. All other pairs follow
+from Lemma~\ref{lem:local}. Thus the admissibility pruning cannot
+exclude a valid finite code.
+
+Let \(L\) and \(R\) be the states satisfying the actual truncated
+left- and right-end tests, respectively. These are the tests
+involving centers in the end column; their supports are contained
+in the end three columns. Each set has nine states. Initialize a
+row vector \(f_0\) with the total omissions of a state in \(L\),
+and with \(-\infty\) elsewhere, and put \(f_j=f_0A^j\).
+The maximum omission count on an open strip of length \(n\geq5\)
+is exactly
+\[
+ \max_{s\in R}(f_{n-3})_s.
+\]
+The state transitions enforce all interior tests, and the boundary
+sets enforce the remaining truncated ones.
+
+The complete vectors satisfy the exact identity
+\begin{equation}
+ f_{21}=f_{11}+12.\label{eq:vector}
+\end{equation}
+It implies the ten-column recurrence for every \(n\geq14\).
+Direct checks at \(n=10,11,12,13\) extend that recurrence to
+\(\err(P_5\square P_{n+10})=\err(P_5\square P_n)+38\) for every
+\(n\geq10\). The ten initial values at lengths 10 through 19 are
+\[
+ (42,45,49,53,57,60,64,68,72,75),
+\]
+which give the stated open formula. Direct checks at lengths 5
+through 9 give the exceptions. This completes the computer-assisted
+proof of Theorem~\ref{thm:five}.
+
+\section{Infinite strips}
+
+Let \(P_\infty\) be the path with vertex set \(\mathbb Z\). For a
+detector set \(S\) on \(P_h\square P_\infty\), define its lower density by
+\[
+\underline\delta(S)=\liminf_{m\to\infty}
+ \frac{|S\cap(\{1,\ldots,h\}\times\{-m,\ldots,m\})|}{h(2m+1)}.
+\]
+\begin{corollary}
+The minimum lower density of a single-error-correcting identifying
+code on \(P_h\square P_\infty\) is \(5/6\), \(19/24\), and
+\(19/25\) for \(h=3,4,5\), respectively.
+\end{corollary}
+\begin{proof}
+Restrict any such code to \(n\geq6\) consecutive columns and place
+detectors at every vertex of the first and last three columns.
+The resulting set is a valid code on the open strip. Indeed, any
+local constraint with a center in an end column is satisfied by
+these full columns; all other constraints keep their original
+support and cannot lose detectors. The addition costs at most
+\(6h\) detectors. Theorems~\ref{thm:main} and~\ref{thm:five}, divided by \(hn\) and
+followed by a limit inferior, gives the stated lower bounds.
+For the upper bounds, repeat the omission word \texttt{20} at
+height three, \texttt{028206} at height four, or the ten-column
+word in Section~\ref{sec:five} at height five along the infinite strip.
+The same local checks as above establish validity and the stated
+densities.
+\end{proof}
+
+\appendix
+\section{Reproducible finite verification}\label{app:verify}
+
+For an omission word \(w=(w_0,\ldots,w_{n-1})\) of height \(h\),
+give vertex \((r,i)\), with \(0\leq r<h\), the bit position \(hi+r\).
+Form the integer signature
+\[
+B_{r,i}=\sum_{(s,j)\in N[(r,i)]}
+ \left(1-\left(\left\lfloor w_j/2^s\right\rfloor\bmod2\right)\right)
+ 2^{hj+s}.
+\]
+Column coordinates wrap modulo \(n\) only in the circular case.
+The signature of the no-fault state is the integer zero. The
+population count of the bitwise exclusive-or of two signatures
+is their Hamming distance. Computing the minimum over all pairs
+gives three for each of the twelve seeds in Section~\ref{sec:seeds}, and
+counting the one bits in the masks gives the omissions listed there.
+This is a direct finite check of the graph definition, independent
+of the lower-bound proof.
+
+The accompanying standard-library Python files provide the following
+reproducible checks:
+\begin{itemize}
+\item \texttt{verify\_strip\_codes.py} constructs both boundary types
+at heights three and four for every \(5\leq n\leq80\), and checks
+all signature distances and the claimed sizes (304 layouts).
+\item \texttt{audit\_four.py} independently constructs graph
+neighborhoods using row-major indexing and computes exact
+four-row optima by a finite-state dynamic program for both boundary
+types, \(5\leq n\leq30\) (52 optima). Each state retains the last
+three column masks; circular closure also retains the first three.
+Constraints are tested when their last column is introduced.
+The necessary half-strip spacing rules restrict the mask alphabet.
+\item \texttt{audit\_classification.py} counts optimal labelled
+cylinders for \(n=6,12,18,24\), obtaining \(12,24,48,96\), and checks
+all mixtures of the two tiles through \(k=5\).
+\item \texttt{verify\_width5.py} independently rebuilds all 306
+states and 1394 edges from graph neighborhoods, verifies every
+potential inequality, compares all 93,636 entries in
+\eqref{eq:matrix}, and checks \eqref{eq:vector} and the required
+finite initial values. It also directly checks all signatures of
+the ten-column periodic witness. The data are supplied in
+\texttt{width5\_certificate.json}.
+\end{itemize}
+The height-three and height-four results follow from the counting,
+insertion, and classification proofs. At height five, graph equivalence
+and the verified finite identities together prove the all-length result.
+
+\section{Lengths with simple counts}
+Number the rows $0,\ldots,4$ and fix the column labels $0,\ldots,n-1$ in
+cyclic order. Two distinct subsets of vertices are counted separately, even
+when one is a rotation or reflection of the other. For a layout $S$ write
+$I(v)=S\cap N[v]$. We require $|I(v)|\ge3$ and $|I(v)\triangle I(w)|\ge3$
+for all distinct $v,w$. These are the ordinary single-error-correcting
+identifying-code tests \cite{jeanerr}. Write $a_n$ for the number of feasible
+subsets of minimum size.
+
+\begin{theorem}\label{th:simple}
+For $k\ge1$, $a_{10k}=30$. For $k\ge0$,
+\[
+a_{10k+6}=20k+12,\qquad a_{10k+7}=(8k+8)(10k+7).
+\]
+Every optimal layout of length $10k$ is the repetition of a cyclic shift
+of precisely one of the following omission words:
+\[
+\begin{array}{rrrrrrrrrr}
+0&5&4&16&6&0&12&1&4&20\\
+0&5&20&0&6&0&20&5&0&12\\
+0&6&16&4&5&0&20&4&1&12
+\end{array}
+\]
+Each entry is the bit mask of the omitted rows in its column. For instance
+$5=2^0+2^2$ omits rows $0$ and $2$; $0$ denotes a fully instrumented column.
+\end{theorem}
+The graph has $5n$ vertices. Each ten-column template omits 12 of its 50
+vertices. The theorem classifies exact optimizers on finite cylinders at
+these lengths. On the four-row cylinder the preceding sections instead
+counts $6\cdot2^k$ optimal layouts at $6k$ columns.
+
+
+\section{Length and defect}
+Use the triple-of-columns transfer graph from the preceding sections.
+Its vertices are feasible padded triples of omission masks, and an edge
+$(a,b,c)\to(b,c,d)$ requires the four-column word to pass the local tests.
+Its weight $w$ is the number of bits set in $d$. Padding uses fully
+instrumented columns. The tests for coverage and for separation of adjacent
+vertices and opposite corners of a unit square span at most four columns.
+Other pairs share at most one neighbor and are separated by coverage.
+Consequently for $n\ge5$ a cyclic feasible word corresponds to exactly one
+closed walk with its time zero fixed at column zero. The graph, integer
+potential $p$, and all local tests are supplied for reconstruction.
+
+For an edge $u\to v$ put $s=6-5w+p(v)-p(u)$. The height-five certificate
+checks $s\ge0$ on all 1,394 edges on 306 states. On a closed walk representing
+$H$ omissions the total slack is $6n-5H$. The maximum number of omissions
+from the size theorem is
+\[
+H_{\max}=\lfloor6n/5\rfloor-\mathbf1_{n\bmod 10\in\{1,5\}}.
+\]
+Thus for $r=n\bmod 10$ the optimal slack is
+$d_r=(r\bmod 5)+5\mathbf1_{r\in\{1,5\}}$, always at most six.
+Keeping terms through slack six therefore suffices for all $n$.
+
+\section{Exact generating functions}
+Let $A(z)_{uv}$ be the sum of $z^s$ over edges $u\to v$, and set
+$D(x,z)=\det(I-xA(z))$. The trace counts walks rooted at time zero, giving
+the formal identity
+\[
+\sum_{n\ge1} x^n\operatorname{tr}(A(z)^n)
+      =-x\,\frac{\partial D(x,z)/\partial x}{D(x,z)}.
+\]
+This follows by taking the logarithmic derivative of the determinant, or by
+expanding $(I-xA)^{-1}$ in powers of $x$. The coefficient at $x^nz^{d_r}$
+is $a_n$ for $n\ge5$ in residue $r$.
+
+\begin{theorem}\label{th:table}
+Write $n=10k+r\ge5$. Read row $r$ below as a polynomial
+$Q_r(y)=q_0+q_1y+\cdots$, with its coefficients listed in ascending order.
+Then
+\[
+ a_{10k+r}=[y^k]\,\frac{Q_r(y)}{(1-y)^{e_r}}
+ =\sum_{0\le j\le k} q_j\binom{k-j+e_r-1}{e_r-1},
+\]
+where $q_j=0$ outside the displayed list.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{ccl}
+\toprule $r$&$e_r$&Coefficients of $Q_r$\\ \midrule
+0&1&$0,30$\\
+1&7&$1,12192,73549,-104615,17985,50263,$\\
+ &&$\quad -14721,-29137,30382,-12159,1860$\\
+2&3&$4,72,2,-94,78,-22$\\
+3&4&$12,212,44,-28$\\
+4&5&$240,3210,-2166,10,1168,-494,208,-184,110,-22$\\
+5&6&$325,10290,-2615,-10910,12495,-6570,2115,-330$\\
+6&2&$12,8$\\
+7&3&$56,104$\\
+8&4&$336,108,-152,104,-112,36$\\
+9&5&$765,1723,-4546,4586,-2347,459$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The graph representation of a cylinder is used only at $n\ge5$. Lower-degree
+terms in the formal series may encode shorter abstract walks. Since
+$Q_r(1)\ne0$ in every row, the counts on residue $r$ are eventually a
+polynomial of degree exactly $e_r-1$ in $k$. Together these classes give
+an eventual quasipolynomial of period dividing ten.
+
+
+\section{Finite proof and independent checks}
+Expand the determinant by disjoint directed simple cycles. A family with $m$
+cycles contributes $(-1)^m x^Lz^d$ where $L$ is the total length and $d$ is
+the total slack. Fixed points represented by the identity matrix contribute
+one; a directed loop from $A$ is a cycle of length one. Nonnegativity of
+all edge slacks permits discarding any cycle or family with slack above six.
+
+For reproducibility, the following enumeration computes all terms needed for
+Theorem~\ref{th:table}. The standalone source implements each step with
+integers.
+\begin{enumerate}
+\item At each state $a$, restrict to states with index at least $a$. Find
+shortest return costs to $a$ by Dijkstra's algorithm on reversed edges.
+Enumerate simple paths from $a$ until they first return to $a$. Prune a
+prefix only when its cost plus the shortest return cost exceeds six, or
+when it repeats a noninitial state. Each eligible simple cycle occurs
+exactly once at its least-indexed state.
+\item The counts by slack $0,1,\ldots,6$ are
+$3,2,21,102,784,3110,13741$. Choose disjoint cycles in increasing list
+order and accumulate their signed monomials, keeping total slack at most
+six. The three zero-slack cycles are vertex-disjoint, each of length ten,
+and give $D(x,0)=(1-x^{10})^3$.
+\item Put $D_j=[z^j]D$ and $F_j=[z^j](-xD_x/D)$. Starting at $j=0$, use
+\[
+ D_0 F_j=-xD'_j-\sum_{i=1}^j D_i F_{j-i}.
+\]
+At row $r$, extract the powers of $x$ congruent to $r$ in the numerator
+of $F_{d_r}$ over $D_0^{d_r+1}$. Its denominator uses only powers of
+$x^{10}$. Replace $x^{10k+r}$ in the numerator by $y^k$ and cancel powers
+of $1-y$. This gives exactly the ten rows of Theorem~\ref{th:table}.
+\end{enumerate}
+At slack zero every closed walk decomposes into zero-slack simple cycles.
+The three such cycles have disjoint vertex sets. Since a single closed walk
+has connected support, it can repeat only one of them. Reading their column
+masks gives the three words in Theorem~\ref{th:simple}. Their ten rotations
+are distinct within and between words. The other two formulas in that
+theorem follow directly from rows 6 and 7.
+
+\paragraph{Checks against the original definitions.}
+\texttt{verify\_width5.py} reconstructs every state and edge from the grid
+neighborhoods and verifies the optimum-size identity. An independent
+maximum-weight and multiplicity recurrence on the same graph checks $a_n$
+for $5\le n\le45$ without slack or determinants. For $n=5$ an additional
+search on the 25 actual grid sites checks every set of five and six
+omissions. It finds 325 feasible sets of five and none of six; feasibility
+is preserved under reducing the set of omissions. The three templates
+also pass all original pairwise tests directly.
+
+\paragraph{Computational checks for the extension.} \texttt{verify\_cylinder\_counts.py} regenerates the ten rational functions and compares their counts with a direct maximum-weight recurrence for lengths 5 through 45.
+
+\paragraph{Acknowledgments.} The author thanks OpenAI Codex (GPT-6.1 Sol during initial exploration, GPT-6 Astra for the original mathematical work and GPT-6.2 Astra for the extensions) for assistance with literature searches, derivations, computation, verification code and drafting. The author is responsible for this public working paper.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+\bibitem{honkala}
+I. Honkala and T. Laihonen.
+\newblock On vertex-robust identifying codes of level three.
+\newblock \emph{Ars Combinatoria}, 94, 115--127, 2010.
+\newblock \href{https://www.utupub.fi/handle/10024/160636}{University repository}.
+
+\bibitem{laihonen}
+T. Laihonen.
+\newblock On robust identification in the square and king grids.
+\newblock \emph{Discrete Applied Mathematics}, 154(17), 2499--2510, 2006.
+\newblock \href{https://doi.org/10.1016/j.dam.2006.03.037}{doi:10.1016/j.dam.2006.03.037}.
+
+\bibitem{jeanerr}
+D. C. Jean and S. J. Seo.
+\newblock Error-correcting identifying codes.
+\newblock \href{https://arxiv.org/abs/2204.11362}{arXiv:2204.11362}, 2022.
+
+\bibitem{jeanred}
+D. C. Jean and S. J. Seo.
+\newblock Fault-tolerant identifying codes in special classes of graphs.
+\newblock \emph{Discussiones Mathematicae Graph Theory}, 44(2), 591--611, 2024.
+\newblock \href{https://doi.org/10.7151/dmgt.2465}{doi:10.7151/dmgt.2465}.
+
+\bibitem{jeanking}
+D. C. Jean and S. J. Seo.
+\newblock Fault-tolerant detection systems on the infinite king grid.
+\newblock \emph{Journal of Combinatorial Mathematics and Combinatorial
+Computing}, 128, 379--397, 2026.
+\newblock \href{https://doi.org/10.61091/jcmcc128-24}{doi:10.61091/jcmcc128-24}.
+
+\bibitem{bouznif}
+M. Bouznif, J. Darlay, J. Moncel, and M. Preissmann.
+\newblock Exact values for three domination-like problems in circular
+and infinite grid graphs of small height.
+\newblock \emph{Discrete Mathematics \& Theoretical Computer Science},
+21(3), article 12, 2019. \href{https://dmtcs.episciences.org/5458}{Journal article}.
+\bibitem{jiang}
+M. Jiang.
+\newblock Periodicity of identifying codes in strips.
+\newblock \emph{Information Processing Letters}, 135, 77--84, 2018.
+\href{https://doi.org/10.1016/j.ipl.2018.03.007}{doi:10.1016/j.ipl.2018.03.007}.
+\end{thebibliography}
+\end{document}
+
