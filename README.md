@@ -15,7 +15,7 @@ Chengru Song（宋承儒） · 应急管理大学 · songchengru107@gmail.com
 | 07 | [不同升温速率下有机玻璃失重温度的预测](papers/pmma-heating-rates/) | 评估跨升温速率和跨实验室预测的误差。 |
 | 08 | [疏散短窗通行的精确界与实验检验](papers/pedestrian-discharge/) | 用逐人通过间隔研究疏散演练中短时间窗口的通行量。 |
 | 09 | [三至五排网格条带的纠错识别码与最优布点计数](papers/grid-strip-codes/) | 给出三至五排条带的最小规模及五排环形条带所有长度的最优布局数。 |
-| 10 | [最小识别码中必选顶点的严格上界、近极值构造与计数](papers/forced-identifying-vertices/) | 给出严格上界、两类连通构造和支路接入后的完整方案数。 |
+| 10 | [最小识别码中必选顶点的极值](papers/forced-identifying-vertices/) | 证明统一上界 3p ≤ 2n−2，并确定 3k+2 阶连通图的精确极值。 |
 | 11 | [有界测量误差下矿井风量达标的最少补测](papers/mine-airflow-measurements/) | 区分守恒外包络、补测决策与现场验证。 |
 | 12 | [化工事故月度警示的重复刊载与信息变化](papers/chemical-warning-reprints/) | 固定样本，比较按事故计数和按警示刊载次数计数。 |
 | 13 | [通信异常下井下无人辅助运输检修准入与复运联锁](papers/maintenance-interlocks/) | 检验抽象联锁模型中的状态逻辑，实车性能仍需现场试验。 |

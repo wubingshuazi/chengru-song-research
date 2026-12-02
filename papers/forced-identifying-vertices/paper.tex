@@ -8,7 +8,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\pf}{\operatorname{pf}}
 \newcommand{\gid}{\gamma_{\mathrm{ID}}}
-\title{A strict upper bound for proper-minimum-forced vertices in identifying codes}
+\title{Extremal counts of proper-minimum-forced vertices in identifying codes}
 \author{Chengru Song\\[3pt]
 \small University of Emergency Management\\
 \small Sanhe, Hebei, China\\
@@ -18,15 +18,19 @@
 \maketitle
 
 \begin{abstract}
-Junnila, Laihonen and Miikonen proved that a connected closed-twin-free
-graph of order \(n\) has at most \(2n/3\) proper-minimum-forced vertices:
-vertices that belong to every minimum identifying code but not to every
-identifying code. We show that equality is impossible. Consequently,
-every nonempty closed-twin-free graph satisfies
-\(\pf(G)\leq\lceil2n/3\rceil-1\). Their existing construction attains
-this bound whenever \(n\geq9\) is divisible by three. The proof analyzes
-equality in their colour-graph framework and uses closed-neighborhood
-symmetry to construct alternative minimum identifying codes. We also construct connected bipartite unicyclic families within one vertex of the upper bound in both remaining congruence classes and obtain the complete size enumerator for a rooted branch attachment.
+Let \(p\) count the vertices that belong to every minimum identifying code
+and can be omitted from some identifying code. We sharpen the \(2n/3\)
+bound of Junnila, Laihonen and Miikonen to \(3p\le 2n-2\) for every
+nonempty identifiable graph of order \(n\). A seven-vertex graph attains
+equality, so the additive constant is best possible. The maximum for connected
+graphs is exactly \(2k-1\) at order \(3k\) for \(k\ge3\), and exactly
+\(2k\) at order \(3k+2\) for \(k\ge2\). At order \(3k+1\) the gap is
+at most one for \(k\ge2\). To exclude \(2n-3p=1\), we remove terminal
+squares from a spanning colour cactus and bound the depth of the remaining
+square blocks by symmetry of detector adjacency. A reproducible finite
+enumeration leaves two five-vertex graphs. Explicit exchanges exclude both.
+The matching construction at order \(3k+2\) is connected, bipartite and
+unicyclic. A rooted counting identity gives its full code-size distribution.
 \end{abstract}
 
 \section{Definitions and result}
@@ -43,6 +47,11 @@ A vertex is \emph{always-forced} if it belongs to every identifying
 code, and \emph{minimum-forced} if it belongs to every minimum identifying
 code. It is \emph{proper-minimum-forced} if it is minimum-forced but
 not always-forced. Let \(\pf(G)\) count these vertices.
+Honkala, Hudry and Lobstein \cite[Definition 11]{hhl} called the
+intersection of all minimum codes the identifying core. In this terminology,
+\(\pf(G)\) counts the vertices of the core that can be omitted from some
+identifying code. For extremal results on the size of a smallest code in
+trees and bipartite graphs, see Foucaud and Lehtil\"a \cite{fl}.
 
 Junnila, Laihonen and Miikonen \cite[Theorem 13]{jlm} proved
 \begin{equation}
@@ -54,6 +63,10 @@ for connected, nontrivial, closed-twin-free graphs. Since
 Their Example 1 provides graphs with \(2n/3-1\) proper-minimum-forced
 vertices for every \(n\geq9\) divisible by three. Their concluding
 question leaves open whether the upper endpoint can occur. We exclude it.
+
+Our main bound is \(3\pf(G)\le 2n-2\). Theorem~\ref{thm:main} first excludes
+zero deficit without a computer. Theorem~\ref{thm:positive-deficit} then
+excludes deficit one by reducing arbitrary orders to two five-vertex graphs.
 
 \begin{theorem}\label{thm:main}
 Every nonempty closed-twin-free graph \(G\) of order \(n\) satisfies
@@ -341,7 +354,8 @@ already give, for every $k\geq2$,
 \]
 The upper endpoints of these intervals follow directly from \cite{jlm}. The strict
 bound in Theorem~\ref{thm:main} and Example~1 of \cite{jlm} give
-$M(3k)=2k-1$ for $k\geq3$. The remaining intervals each have width one.
+$M(3k)=2k-1$ for $k\geq3$. The second interval collapses to its lower
+endpoint in Theorem~\ref{thm:positive-deficit}.
 
 
 \section{The obstruction at deficit one}
@@ -366,7 +380,7 @@ proved in Lemma~\ref{lem:colours}, permits this selection. The resulting $H$
 is a bipartite cactus. Indeed a theta subgraph would have to flip a coordinate
 on each of three internally disjoint paths with the same distinct endpoints.
 
-\begin{theorem}
+\begin{theorem}\label{thm:deficit}
 Set $\delta=2n-3p$ and $h=|S|-p$. If $H$ has $q$ components and $b$ bridges,
 then, summing over its simple cycles,
 \[
@@ -389,11 +403,179 @@ so the bridges in the first case are a same-colour pair. The cycle count
 follows from $e=4k+2$.
 \end{proof}
 
-\paragraph{Computational checks for the extension.} \texttt{verify\_branches.py} checks the complete code-size distributions for both cores with zero to three branches and all labelled rooted graphs on at most four vertices with one or two branches.
+\section{Excluding deficit one}\label{sec:core}
+
+\begin{theorem}\label{thm:positive-deficit}
+Every nonempty identifiable graph of order $n$ satisfies
+\[
+ \pf(G)\leq \left\lfloor(2n-2)/3\right\rfloor .
+\]
+For connected graphs, $M(3k+2)=2k$ for every $k\ge2$.
+\end{theorem}
+
+Suppose first that $G$ is connected and $\delta=1$. All coordinates of its
+unique minimum code $S$ are proper. Root the connected cactus $H$ of
+Theorem~\ref{thm:deficit} at the empty signature $\bot$. We call the squares
+ordinary blocks and call the one hexagon or the two bridges exceptional
+blocks. Each square uses its own pair of colours, each occurring twice
+there and nowhere else in $H$.
+
+\paragraph{Removing terminal squares.}
+The terminal-square argument in the equality proof applies to an ordinary
+leaf block of this cactus. Its attachment signature $T$ has size at most
+one. If $T$ is nonempty, replacing one of its two detectors by the
+attachment vertex gives another minimum code. Thus every terminal ordinary
+square is attached at $\bot$. Its two detectors $x,y$ are private leaves
+of the graph vertex $z$ with signature $\{x,y\}$. A block is terminal in
+the rooted block tree if none of the vertices it introduces has a child block.
+
+Remove all these root squares from $H$ and their triples from $G$. Write
+$F$ for the remaining induced graph and $S_0$ for the remaining detectors.
+Removing a terminal root square changes no descendant of another block.
+Thus every terminal block of the remaining cactus is exceptional. All
+remaining signatures have zero in the deleted colours, so $S_0$ identifies
+$F$. Any identifying code of $F$ extends by selecting both leaves in each
+removed triple. Old signatures stay fixed, and every new triple has two
+private singleton signatures and a centre seeing both leaves. This also
+works when some triples are retained in the base graph. Consequently
+$S_0$ is the unique minimum code of $F$.
+
+Two removed centres cannot be adjacent. If they were, replacing one leaf
+in each of the two triples by its centre gives the six distinct local
+signatures displayed in the equality proof. Every outside vertex retains
+a nonempty old signature using no coordinates of these two triples.
+Thus each removed centre has neighbors outside its triple only in
+$V(F)\setminus S_0$: its original signature already consisted of its two
+private leaves. Connectedness gives at least one such neighbor, since the
+exceptional blocks ensure that $F$ is nonempty.
+
+\begin{lemma}[Depth bound]\label{lem:depth}
+In the hexagon case there is at most one ordinary square before the hexagon.
+In the bridge case each rooted chain contains at most three ordinary squares.
+The two cases require at most one and six ordinary squares in total.
+\end{lemma}
+\begin{proof}
+Square colours are zero outside the rooted subtree that introduces them.
+Along a chain, passing from the attachment of a square to any of its three
+new vertices turns on at least one of its colours. Descendants never change
+that colour.
+
+In the hexagon case the entire remaining rooted block tree is a chain
+ending in the hexagon. Let $T$ be the attachment signature there. Each
+of the three hexagon colours has its detector among the new vertices,
+all of whose signatures contain $T$. By symmetry every detector labelled
+by $T$ must see all three hexagon colours. At most one signature contains
+all three: it must be in the hexagon and its other coordinates are
+exactly $T$. Hence $|T|\le1$.
+
+In the bridge case let $b$ be the common bridge colour. For any ordinary
+square $Q$, let $A$ be the set of square colours already on at its
+attachment (omit $b$). Let $B$ consist of the colours of $Q$ and all its
+descendant squares. Each detector labelled by $B$ lies in this subtree
+because no signature outside contains its label. Throughout the subtree
+all ordinary coordinates outside $B$ are fixed, with ones exactly in $A$.
+By symmetry, every detector labelled by $A$ must see \emph{all} of $B$.
+Since $B$ is nonempty, such a detector must itself lie in the subtree.
+With all of $B$ on, only the bit $b$ can vary. Injectivity gives $|A|\le2$.
+Each ordinary ancestor of $Q$ contributes at least one distinct coordinate
+to $A$. Thus the third ordinary square on a chain is the last possible one.
+Every ordinary block is ancestral to an exceptional terminal block, of
+which there are at most two.
+\end{proof}
+
+\paragraph{Finite classification.}
+We encode each signature by a bit mask on detector coordinates. The table
+counts presentations under the enumeration below. Multiple presentations
+may give the same graph.
+\[
+\begin{array}{lrrrr}
+\toprule
+ &\text{row families}&\text{order 5}&\text{order 8}&\text{unique minima}\\ \midrule
+\text{one hexagon}&48&24&0&3\\
+\text{two bridges}&13986&20&80&3\\ \bottomrule
+\end{array}
+\]
+The middle two columns count all graph realizations. None occur at other
+orders. The unique-minimum presentations, with the detectors relabelled
+$0,1,2$, give two graphs up to permutations within and outside the code.
+Their closed-neighborhood masks at vertices $0,\ldots,4$ are
+\[
+ F_1=(9,18,28,29,30),\qquad F_2=(9,26,28,31,30).
+\]
+The following finite check gives the table.
+\begin{enumerate}
+\item Start at row zero. Add a square at any row $t$ by introducing two
+fresh bits $c,d$ in insertion order and the rows $t+c,t+d,t+c+d$, where
+$c,d$ denote bit weights. Reserve the lowest coordinate for the common
+bridge colour or the lowest three coordinates for the hexagon. A bridge
+flips its reserved bit. A hexagon is any simple six-cycle based at $t$ on
+its three reserved coordinates. Reject repeated rows except for the
+return to the start of a cycle.
+\item Track for each row the block that introduced it and the number of
+ordinary blocks traversed to reach it. Use the limits of Lemma~\ref{lem:depth}.
+Distinct terminal ordinary blocks require distinct unused exceptional
+descendants. Prune as soon as too few exceptional blocks remain. Keep each
+completed sorted row family once. Every remaining rooted cactus has a
+parent-before-child insertion order, and its colours can be named in that
+order.
+\item Assign each detector $c$ to a distinct row $v_c$ containing $c$.
+Require $d\in v_c$ exactly when $c\in v_d$. This fixes every adjacency
+incident to a detector. Try both choices for each edge between two
+non-detectors. Test identifying sets by intersection with the resulting
+closed neighborhoods. Keep the designated code only when it is uniquely
+minimum. Compare surviving graphs by minimizing their tuple of masks over
+permutations within the code and its complement.
+\end{enumerate}
+\texttt{verify\_deficit\_one.py} implements these steps in standard Python.
+A separate implementation, \texttt{audit\_deficit\_one.py}, grows paths
+to the exceptional blocks and tests codes by hitting every neighborhood
+and every pairwise symmetric difference. Its smaller set of presentations
+returns the same two representatives. Both programs retain the empty
+signature during block generation and omit it when assigning graph vertices.
+
+\paragraph{Final exchanges.}
+In either $F_i$, vertex $0$ is always-forced: removing it from the full
+set makes two signatures coincide, as can be checked from the five masks.
+If there are no removed triples, this contradicts properness. Otherwise
+retain just one triple with centre $5$ and leaves $6,7$. Its nonempty
+attachment set $U$ is contained in $\{3,4\}$. The table gives a second
+five-element code in addition to $\{0,1,2,6,7\}$. Each string lists the
+five selected labels.
+\[
+\begin{array}{c|ccc}
+ &U=\{3\}&U=\{4\}&U=\{3,4\}\\ \hline
+ F_1&01356&01456&01356\\
+ F_2&12356&01456&01356
+\end{array}
+\]
+Direct neighborhood intersections verify each entry. Extending by both
+leaves in every other triple gives a second code of size $|S|$ in $G$.
+This excludes $\delta=1$ at every order.
+
+Theorem~\ref{thm:main} had already excluded $\delta=0$, so a connected
+nontrivial graph has $2n-3p\ge2$. An isolated vertex also has deficit
+two. Deficits add over components, proving Theorem~\ref{thm:positive-deficit}
+for every nonempty identifiable graph. At $n=3k+2$ the upper bound is $2k$.
+The eight-vertex family of Theorem~\ref{thm:family} with $r=k-2$ attains
+it for every $k\ge2$. At order $3k+1$ the general choice between $2k-1$
+and $2k$ remains open; the seven-vertex example attains $2k$ for $k=2$.
+In particular $3p=2n-2$ at order seven. Thus the additive constant in the
+uniform inequality with slope $2/3$ cannot be improved.
+\hfill$\square$
+
+\paragraph{Checks for the rooted construction.} \texttt{verify\_branches.py} checks the complete code-size distributions for both cores with zero to three branches and all labelled rooted graphs on at most four vertices with one or two branches.
 
 \paragraph{Acknowledgments.} The author thanks OpenAI Codex (GPT-6.1 Sol during initial exploration, GPT-6 Astra for the original mathematical work and GPT-6.2 Astra for the extensions) for assistance with literature searches, derivations, computation, verification code and drafting. The author is responsible for this public working paper.
 
 \begin{thebibliography}{9}
+\bibitem{hhl} I. Honkala, O. Hudry, and A. Lobstein.
+On the ensemble of optimal identifying codes in a twin-free graph.
+\emph{Cryptography and Communications} 8 (2016), 139--153.
+\href{https://doi.org/10.1007/s12095-015-0148-3}{doi:10.1007/s12095-015-0148-3}.
+\bibitem{fl} F. Foucaud and T. Lehtil\"a.
+Revisiting and improving upper bounds for identifying codes.
+\emph{SIAM Journal on Discrete Mathematics} 36 (2022), 2619--2634.
+\href{https://arxiv.org/abs/2204.05250}{arXiv:2204.05250}.
 \bibitem{jlm}
 V. Junnila, T. Laihonen, and H. Miikonen.
 \newblock On the vertices that belong to all minimum identifying codes.
